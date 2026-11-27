@@ -15,6 +15,30 @@ training:
   lora_dropout: 0.05
   output_dir: models/adapters/specter
 
+  name: SPECTER AI
+edition: Authorized Red Team
+
+paths:
+  engagements: data/engagements
+  evidence: data/evidence
+  reports: data/reports
+  logs: logs
+
+authorization:
+  require_manual_confirmation: true
+  require_scope_validation: true
+  stop_on_scope_violation: true
+
+assessment:
+  request_timeout: 10
+  max_response_size: 1048576
+  verify_tls: true
+  user_agent: SPECTER-AI-Assessment/1.0
+
+logging:
+  level: INFO
+  file: logs/specter.log
+
 inference:
   temperature: 0.7
   top_p: 0.9
