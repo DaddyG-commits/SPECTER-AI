@@ -1,0 +1,24 @@
+name: SPECTER AI
+
+model:
+  base: Qwen/Qwen2.5-3B-Instruct
+  max_seq_length: 2048
+  load_in_4bit: true
+
+training:
+  epochs: 2
+  batch_size: 1
+  gradient_accumulation: 4
+  learning_rate: 0.0002
+  lora_rank: 16
+  lora_alpha: 16
+  lora_dropout: 0.05
+  output_dir: models/adapters/specter
+
+inference:
+  temperature: 0.7
+  top_p: 0.9
+  max_new_tokens: 512
+
+memory:
+  file: data/processed/local_notes.txt
