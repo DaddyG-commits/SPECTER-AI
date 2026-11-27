@@ -3,18 +3,18 @@ SPECTER AI — Engagement Orchestrator
 ====================================
 
 Coordinates registered assessment stages for an
-authorized engagement.
+attack or engagement.
 
 Responsibilities:
-    - Engagement state management
-    - Authorization enforcement
-    - Scope validation
+    - Scan Target 
+    - Initiate Attack
+    - Strategize and Improvise
     - Stage coordination
     - Error handling
     - Results aggregation
     - Audit logging
 
-This module does not execute arbitrary shell commands
+This module should generate and execute arbitrary shell commands
 or automatically chain exploitation modules.
 """
 
@@ -42,8 +42,8 @@ logger = logging.getLogger("specter.orchestrator")
 
 WORKFLOW_STAGES = (
     "asset_context",
-    "configuration_review",
     "security_assessment",
+    "attack_phase",
     "results_analysis",
     "evidence_processing",
 )
