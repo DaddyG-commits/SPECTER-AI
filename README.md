@@ -1,40 +1,19 @@
-# SPECTER AI
+## SPECTER AI Dashboard
 
-A locally operated AI assistant built with Python.
+SPECTER AI includes a local Streamlit dashboard.
 
-SPECTER AI is designed for local inference, custom instruction
-control, dataset preparation, supervised fine-tuning, and
-behavioral evaluation.
+### Launch
 
-## Features
+    streamlit run dashboard.py
 
-- Local AI inference
-- Custom system instructions
-- JSONL training datasets
-- Dataset validation
-- LoRA fine-tuning
-- Behavioral evaluation
-- Local conversation interface
-- No paid AI API tokens
+### Dashboard Modules
 
-## Architecture
+- Overview
+- AI Chat
+- Training Center
+- Dataset Validation
+- Behavioral Evaluation
+- Local Memory
+- System Settings
 
-- Python
-- PyTorch
-- Transformers
-- PEFT
-- TRL
-- Hugging Face Datasets
-
-## Repository
-
-```text
-SPECTER-AI/
-├── README.md
-├── requirements.txt
-├── config.yaml
-├── .gitignore
-├── data/
-├── system/
-└── src/
-    └── specter/
+The dashboard operates locally and does not require paid AI APIs.
