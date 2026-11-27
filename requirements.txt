@@ -6,3 +6,4 @@ accelerate>=1.0.0
 bitsandbytes>=0.43.0
 PyYAML>=6.0.0
 streamlit>=1.40.0
+requests>=2.32.0
