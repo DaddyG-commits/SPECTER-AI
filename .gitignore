@@ -1,33 +1,35 @@
-# Python
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
 
-# Virtual environments
 .venv/
 venv/
 env/
 
-# Model weights and training output
+.env
+.env.*
+!.env.example
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local engagement data
+data/evidence/
+data/reports/
+logs/
+
+# Model weights
 models/
 *.safetensors
-*.bin
 *.gguf
 *.pt
 *.pth
+*.bin
 
-# Local data
-data/processed/
-logs/
-
-# IDEs
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-Thumbs.db
+# Local client data
+data/engagements/*.json
 
 # Secrets
 .env
