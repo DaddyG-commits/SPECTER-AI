@@ -520,7 +520,60 @@ class SpecterOrchestrator:
 
         return run
 
+# =========================================================
+# DASHBOARD INTEGRATION
+# =========================================================
 
+def coordinate_header_assessment(
+    engagement_id,
+    target
+):
+    """
+    Coordinate the dashboard's HTTP header assessment
+    through the SPECTER orchestration layer.
+    """
+
+    registry = StageRegistry()
+
+    def header_assessment_stage(
+        engagement_id,
+        target,
+        context
+    ):
+        result = inspect_headers(
+            engagement_id=engagement_id,
+            url=target
+        )
+
+        return {
+            "findings": result.get("headers", []),
+            "summary": {
+                "target": result.get("target"),
+                "http_status": result.get("http_status"),
+                "redirect": result.get("redirect"),
+                "assessment": result.get("assessment")
+            }
+        }
+
+    registry.register(
+        "security_assessment",
+        header_assessment_stage
+    )
+
+    orchestrator = SpecterOrchestrator(
+        registry=registry
+    )
+
+    run = orchestrator.run(
+        engagement_id=engagement_id,
+        target=target,
+        selected_stages=[
+            "security_assessment"
+        ]
+    )
+
+    return run_to_dict(run)
+    
 # =========================================================
 # SERIALIZATION
 # =========================================================
