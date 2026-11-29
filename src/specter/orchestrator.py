@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable
 
+from specter.assessment import inspect_headers
 from specter.approvals import require_authorization
 from specter.scope import validate_target
 from specter.audit import record_event
